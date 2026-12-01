@@ -212,12 +212,17 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 2
   .proof-grid{grid-template-columns:repeat(4,1fr);gap:10px}
   .print-only{display:inline}
 }
+
+.pv-back{display:inline-flex;align-items:center;gap:4px;font:600 .75rem/1 var(--body);color:var(--ink-3);text-decoration:none;padding:6px 9px;border:1px solid var(--rule);border-radius:8px;background:var(--surface);white-space:nowrap;flex:none;transition:border-color .15s,color .15s,background .15s}
+.pv-back:hover{color:var(--ink);border-color:var(--rule-strong);background:var(--sunk);text-decoration:none}
+@media (max-width:640px){.pv-back span{display:none}}
 </style>
 </head>
 <body>
 
 <header class="topbar">
   <div class="wrap">
+    <a class="pv-back" href="../we-recommend/" title="Back to Pratt Ventures — Practices &amp; Tools">←<span> Pratt Ventures</span></a>
     <a class="mark" href="#top" aria-label="PVF One-Pager"><i aria-hidden="true"></i>PVF</a>
     <span class="subtitle">Pratt Ventures Framework · Current Release (as of 1.45.2)</span>
     <div class="top-actions">
@@ -309,7 +314,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 2
       <div class="split-box">
         <span class="mini">Provided by pratt-pvf (continuously upgraded)</span>
         <div class="chips">
-          <span class="chip">Workspaces &amp; Households</span><span class="chip">OIDC SSO</span><span class="chip">Google / Apple / 2FA</span><span class="chip">8 REST Families</span><span class="chip">Object Grants &amp; Shares</span><span class="chip">Scheduled &amp; Background Jobs</span><span class="chip">Email Outbox &amp; Templates</span><span class="chip">Append-Only Audit</span><span class="chip">AI Help Assistant</span><span class="chip">Payody Billing</span>
+          <span class="chip">Workspaces &amp; Households</span><span class="chip">OIDC SSO</span><span class="chip">Google / Apple / 2FA</span><span class="chip">8 REST Families &amp; UserContext</span><span class="chip">Managed App &amp; Client Settings</span><span class="chip">Object Grants &amp; Shares</span><span class="chip">Scheduled &amp; Background Jobs</span><span class="chip">Email Outbox &amp; Templates</span><span class="chip">Append-Only Audit</span><span class="chip">AI Help Assistant</span><span class="chip">Payody Billing</span>
         </div>
       </div>
       <div class="split-box yours">
@@ -428,7 +433,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 2
       <article class="pillar">
         <h3>REST, Static/SPA &amp; Sharing</h3>
         <ul>
-          <li>8 boot-verified REST families; dev-only split Swagger</li>
+          <li>8 boot-verified REST families injecting live <code>UserContext</code> (user, customer, roles); dev-only split Swagger</li>
           <li>Built-in SPA/static hosting or headless API for any client</li>
           <li>Object roles, cross-workspace invites &amp; 12 share modes</li>
         </ul>
@@ -453,8 +458,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 2
         <h3>Billing &amp; Developer Velocity</h3>
         <ul>
           <li><code>pratt-pvf-payody</code> Stripe plans, pricing cards &amp; capability gates</li>
-          <li>Optional zero-dep TypeScript client &amp; 19 Vue/Vuetify forms</li>
-          <li>Dev-only masked <code>/settings</code> viewer, exact money &amp; encryption</li>
+          <li>Managed settings (PVF + app + allowlisted client export) &amp; dev-only masked <code>/settings</code> viewer</li>
+          <li>Optional zero-dep TS client, 19 Vue/Vuetify forms, exact money &amp; encryption</li>
         </ul>
       </article>
     </div>
@@ -518,7 +523,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 2
 <footer>
   <div class="wrap">
     <span><strong>Pratt Ventures Framework</strong> · Capabilities &amp; metrics as of 1.45.2 (Payody 1.45.2 · client 0.18.0) · continuously improved via low-friction wheel upgrades</span>
-    <span>Self-contained · zero external requests <span class="print-only">· docs/pvf_one_pager.html</span></span>
+    <span>Self-contained · zero external requests · <a href="../we-recommend/">Pratt Ventures — Practices &amp; Tools</a> <span class="print-only">· docs/pvf_one_pager.html</span></span>
   </div>
 </footer>
 

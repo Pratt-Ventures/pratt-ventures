@@ -481,6 +481,10 @@ footer p{max-width:110ch}
 .mini-cmp article{background:var(--surface);border:1px solid var(--rule);border-radius:11px;padding:13px 15px;display:grid;gap:4px}
 .mini-cmp strong{font:700 .82rem/1.25 var(--display);color:var(--ink)}
 .mini-cmp span{font-size:.82rem;color:var(--ink-2);line-height:1.42}
+
+.pv-back{display:inline-flex;align-items:center;gap:4px;font:600 .75rem/1 var(--body);color:var(--ink-3);text-decoration:none;padding:6px 9px;border:1px solid var(--rule);border-radius:8px;background:var(--surface);white-space:nowrap;flex:none;transition:border-color .15s,color .15s,background .15s}
+.pv-back:hover{color:var(--ink);border-color:var(--rule-strong);background:var(--sunk);text-decoration:none}
+@media (max-width:640px){.pv-back span{display:none}}
 </style>
 </head>
 <body>
@@ -488,6 +492,7 @@ footer p{max-width:110ch}
 
 <header class="topbar">
   <div class="wrap">
+    <a class="pv-back" href="../we-recommend/" title="Back to Pratt Ventures — Practices &amp; Tools">←<span> Pratt Ventures</span></a>
     <a class="mark" href="pvf_one_pager.html" aria-label="PVF one-pager"><i aria-hidden="true"></i>PVF</a>
     <nav class="topnav" aria-label="Sections">
       <a href="#benefits">Why PVF</a>
@@ -578,12 +583,13 @@ footer p{max-width:110ch}
         <div class="hero-inherits">
           <span class="mini-h">Inherited automatically before line 1 executes</span>
           <div class="chips">
+            <span class="chip">Live UserContext (user + customer)</span>
             <span class="chip">Revocable session + CSRF</span>
             <span class="chip">2FA / SSO / Google / Apple</span>
             <span class="chip">402 capability gate</span>
             <span class="chip">Atomic PG queue</span>
             <span class="chip">Append-only audit</span>
-            <span class="chip">Split Swagger (dev)</span>
+            <span class="chip">Unified app &amp; client settings</span>
           </div>
         </div>
       </div>
@@ -1014,7 +1020,7 @@ footer p{max-width:110ch}
         <a class="guide-link" href="pvf_developer_guide.html#routes">Guide: Ch. 05 Routes →</a>
       </div>
       <h2>Every endpoint declares who may call it.</h2>
-      <p class="lead">Instead of one open router, PVF gives you eight security-typed HTTP/JSON REST families plus built-in static/SPA hosting. Missing guards or verifiers stop startup before a request is served.</p>
+      <p class="lead">Instead of one open router, PVF gives you eight security-typed HTTP/JSON REST families plus built-in static/SPA hosting. Authenticated routes automatically receive a standardized <code>UserContext</code> (live user, customer/workspace, roles, and extended fields), and missing guards or verifiers stop startup before a request is served.</p>
     </div>
     <div class="doors">
       <div class="door"><span class="prefix">/entry/</span><span class="name">Before sign-in</span><dl><dt>Callers</dt><dd>Browsers authenticating or registering.</dd><dt>Contract</dt><dd>Exact Origin + CSRF on writes.</dd></dl><span class="chip view">Browser</span></div>
@@ -1350,7 +1356,7 @@ ProjectEditor = Annotated[PvfUserContext, Depends(
     <div class="tools">
       <article><h3>DevContainer+ bootstrap</h3><p>One verified script scaffolds Python 3.13, Poetry, optional Nuxt client, migrations, VS Code launch configs, and dev/test PG databases.</p></article>
       <article><h3>15-command <code>pvf</code> CLI</h3><p>Serve, watch, check config, generate/rotate encryption keys, bootstrap first admin, and verify framework tests from one CLI.</p></article>
-      <article><h3>Dev-only Swagger &amp; <code>/settings</code> <span class="pill warn">dev only</span></h3><p>Audience-split OpenAPI views and a masked settings viewer (<code>pvf settings</code> CLI &amp; live <code>/settings</code> — always 403 in production).</p></article>
+      <article><h3>Managed settings &amp; dev viewers <span class="pill warn">dev viewers</span></h3><p>Extend <code>PvfGlobalSettings</code> to access PVF and app settings from one typed object, pass allowlisted non-secret keys to clients (<code>/loadconfig/baseconfig.json</code>), and inspect everything masked via dev-only <code>/settings</code> &amp; split Swagger (403/off in prod).</p></article>
       <article><h3>Low-friction wheel upgrades</h3><p><code>update_pvf.py --check</code> verifies release manifests and SHA-256 checksums, preparing clean upgrades with hash-frozen migrations.</p></article>
       <article><h3>Optional client &amp; pytest helpers</h3><p>Zero-dep <code>@pratt-ventures/pvf-client</code> + 19 Vue/Vuetify forms, plus <code>pvf_pytest</code> mail capture, fake OIDC/LLM, and network blocking.</p></article>
       <article><h3>Built-in helpers</h3><p>Exact integer money (Python &amp; TS), Fernet field encryption with rotation, private support requests, and scoped branding images.</p></article>
@@ -1384,7 +1390,7 @@ ProjectEditor = Annotated[PvfUserContext, Depends(
 <footer>
   <div class="wrap">
     <p><strong>Pratt Ventures Framework</strong> · Capabilities &amp; verification metrics as of 1.45.2 (<code>pratt-pvf-payody</code> 1.45.2 · client 0.18.0 · protocol 1.45) — continuously improved with low-friction, checksum-verified wheel upgrades. Available under a license with enterprise support; portions may also be made available under an open-source license in the near future.</p>
-    <p>Verification gate (as of 1.45.2): 5,065 × 2 PG 18 tests (source &amp; wheel), 170 compat tests each on PG 16/17, 112 tooling tests, 7 coding-agent skill checks, 65 Chromium flows, live IdP checks, and 0 known CVEs across ~50 pinned Python packages &amp; 0-dep npm client. <a href="../changelog.md">Release records</a> · Self-contained: zero external requests.</p>
+    <p>Verification gate (as of 1.45.2): 5,065 × 2 PG 18 tests (source &amp; wheel), 170 compat tests each on PG 16/17, 112 tooling tests, 7 coding-agent skill checks, 65 Chromium flows, live IdP checks, and 0 known CVEs across ~50 pinned Python packages &amp; 0-dep npm client. <a href="../changelog.md">Release records</a> · Self-contained: zero external requests · <a href="../we-recommend/">Pratt Ventures — Practices &amp; Tools</a>.</p>
   </div>
 </footer>
 

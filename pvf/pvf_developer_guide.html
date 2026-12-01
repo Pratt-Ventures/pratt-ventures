@@ -233,12 +233,17 @@ footer p{max-width:110ch}
 .tldr-jumps{display:flex;flex-wrap:wrap;gap:5px}
 .tldr-jumps a{font:600 .75rem/1.1 var(--mono);color:var(--ink-2);background:var(--sunk);border:1px solid var(--rule);border-radius:6px;padding:3px 7px;text-decoration:none}
 .tldr-jumps a:hover{color:var(--cobalt);border-color:var(--cobalt);text-decoration:none}
+
+.pv-back{display:inline-flex;align-items:center;gap:4px;font:600 .75rem/1 var(--body);color:var(--ink-3);text-decoration:none;padding:6px 9px;border:1px solid var(--rule);border-radius:8px;background:var(--surface);white-space:nowrap;flex:none;transition:border-color .15s,color .15s,background .15s}
+.pv-back:hover{color:var(--ink);border-color:var(--rule-strong);background:var(--sunk);text-decoration:none}
+@media (max-width:640px){.pv-back span{display:none}}
 </style>
 </head>
 <body>
 <a class="skip" href="#model">Skip to content</a>
 <header class="topbar">
   <div class="wrap">
+    <a class="pv-back" href="../we-recommend/" title="Back to Pratt Ventures — Practices &amp; Tools">←<span> Pratt Ventures</span></a>
     <a class="mark" href="pvf_one_pager.html" aria-label="PVF one-pager"><i aria-hidden="true"></i>PVF</a>
     <span class="crumb">Developer Guide · Current Release (as of 1.45.2)</span>
 <div class="top-actions">
@@ -368,7 +373,7 @@ footer p{max-width:110ch}
     </div>
     <div class="qm-card">
       <h3>REST-first, client-agnostic &amp; 8 route families</h3>
-      <p>Register FastAPI routers on 8 security-typed REST targets (<code>/entry/</code>, <code>/session/</code>, <code>/api/</code>, <code>/api-app/</code>, <code>/webhooks/</code>, <code>/public/</code>, <code>/share-api/</code>, <code>/share-context/</code>). Serve any SPA from <code>static_client/</code> or run headless for external CDN, mobile, desktop, CLI, or AI clients (<a href="#routes">Ch. 05</a> · <a href="#client">Ch. 21</a>).</p>
+      <p>Register FastAPI routers on 8 security-typed REST targets (<code>/entry/</code>, <code>/session/</code>, <code>/api/</code>, <code>/api-app/</code>, <code>/webhooks/</code>, <code>/public/</code>, <code>/share-api/</code>, <code>/share-context/</code>) with automatic <code>PvfUserContext</code> injection (user, customer/workspace, roles) and managed PVF + app settings (allowlisted client export at <code>/loadconfig/baseconfig.json</code>). Serve any SPA from <code>static_client/</code> or run headless (<a href="#routes">Ch. 05</a> · <a href="#client">Ch. 21</a>).</p>
     </div>
     <div class="qm-card">
       <h3>One PostgreSQL DB, zero brokers</h3>
@@ -568,8 +573,8 @@ pvf serve --app-root . --port 8101</code></pre></div>
 <section class="chapter" id="shell">
   <h2><span class="n">03</span>The application shell</h2>
   <div class="tldr" role="note" aria-label="Chapter TL;DR">
-    <div class="tldr-row"><span class="tldr-k">TL;DR</span><div class="tldr-v"><strong>Declarative boot + ~65-line working app:</strong> YAML picks services, env holds secrets/tuning, and <code>app_shell.py</code> registers routes, hooks, and settings.</div></div>
-    <div class="tldr-row"><span class="tldr-k">Key surface</span><div class="tldr-v"><code>pvf.bindings.pvf_invocation</code> · <code>bind_settings()</code> · <code>app_startup</code> · <code>register_routes</code></div></div>
+    <div class="tldr-row"><span class="tldr-k">TL;DR</span><div class="tldr-v"><strong>Declarative boot + unified managed settings:</strong> YAML picks services, <code>app_shell.py</code> registers routes/hooks, and extending <code>PvfGlobalSettings</code> via <code>bind_settings()</code> unifies PVF &amp; app settings with allowlisted client export (<code>CLIENT_EXPORT_FIELDS</code> → <code>/loadconfig/baseconfig.json</code>).</div></div>
+    <div class="tldr-row"><span class="tldr-k">Key surface</span><div class="tldr-v"><code>pvf.bindings.pvf_invocation</code> · <code>PvfGlobalSettings</code> · <code>bind_settings()</code> · <code>CLIENT_EXPORT_FIELDS</code> · <code>app_startup</code> · <code>register_routes</code></div></div>
     <div class="tldr-row"><span class="tldr-k">Jump to</span><div class="tldr-jumps"><a href="#sec-shell-the-shell-module">The shell module</a><a href="#small-app">A complete small application</a><a href="#sec-shell-what-happens-at-startup">What happens at startup</a><a href="#sec-shell-hooks-you-ll-commonly-set">Hooks you'll commonly set</a><a href="#sec-shell-settings-and-the-client-export">Settings and the client export</a><a href="#sec-shell-migrations">Migrations</a></div></div>
   </div>
   <p class="intro">PVF composes your application at startup from two YAML files and one Python module. Configuration has clear owners: deployment-fixed composition lives in YAML, secrets and tuning live in the env file, and policy lives in hooks.</p>
@@ -1011,8 +1016,8 @@ runtime = get_alembic_runtime()   <span class="c"># first: your YAML, env file, 
 <section class="chapter" id="routes">
   <h2><span class="n">05</span>Route families</h2>
   <div class="tldr" role="note" aria-label="Chapter TL;DR">
-    <div class="tldr-row"><span class="tldr-k">TL;DR</span><div class="tldr-v"><strong>Security chosen at registration:</strong> mount routers on 8 typed REST targets; missing guards or verifiers stop boot. Serve SPAs from <code>static_client/</code> or run headless.</div></div>
-    <div class="tldr-row"><span class="tldr-k">Key surface</span><div class="tldr-v"><code>PvfAppTarget</code> (8 targets) · <code>static_client/</code> · <code>hooks.browser_origins</code> · dev-only <code>/docs/*</code></div></div>
+    <div class="tldr-row"><span class="tldr-k">TL;DR</span><div class="tldr-v"><strong>Security chosen at registration + standard <code>UserContext</code>:</strong> mount routers on 8 typed REST targets; authenticated routes automatically receive a live <code>PvfUserContext</code> (user, customer/workspace, roles) via <code>UserAccessDep</code>, and missing guards or verifiers stop boot.</div></div>
+    <div class="tldr-row"><span class="tldr-k">Key surface</span><div class="tldr-v"><code>PvfAppTarget</code> (8 targets) · <code>UserAccessDep</code> (<code>PvfUserContext</code>) · <code>static_client/</code> · <code>hooks.browser_origins</code> · dev-only <code>/docs/*</code></div></div>
     <div class="tldr-row"><span class="tldr-k">Jump to</span><div class="tldr-jumps"><a href="#sec-routes-error-responses">Error responses</a><a href="#sec-routes-registering-routes">Registering routes</a><a href="#sec-routes-startup-refuses">Startup refuses</a><a href="#sec-routes-root-page-families">Root page families</a><a href="#sec-routes-rest-apis-static-content-and-cli">REST APIs, static content, and client topologies</a><a href="#sec-routes-openapi-by-audience">OpenAPI by audience</a></div></div>
   </div>
   <p class="intro">PVF hands your application eight router targets. Each one sets a minimum security contract that your business rules can strengthen but never remove. Choose by who is calling.</p>
@@ -2573,7 +2578,7 @@ python3 vendor/pvf/update_pvf.py</code></pre></div>
 <footer>
   <div class="wrap">
     <p><strong>PVF Developer Guide</strong> · Capabilities as of PVF 1.45.2 (client 0.18.0 · browser protocol 1.45) — continuously improved via low-friction wheel upgrades. PVF is available under a license with enterprise support; portions may also be made available under an open-source license in the near future. Code samples are illustrative and use invented application names; settings show defaults or sample values.</p>
-    <p>Not covered by the recorded release gate: real email delivery, real authenticator phones, several watcher hosts sharing one database, real payment providers and Payody itself (the Payody package is tested against signed fake exchanges). Single sign-on was tested separately, by hand against real Google Workspace, Okta and Microsoft Entra ID sign-ins and with the automated suite against a real Keycloak; the release gate covers it with the fake provider. Self-contained page: no external requests.</p>
+    <p>Not covered by the recorded release gate: real email delivery, real authenticator phones, several watcher hosts sharing one database, real payment providers and Payody itself (the Payody package is tested against signed fake exchanges). Single sign-on was tested separately, by hand against real Google Workspace, Okta and Microsoft Entra ID sign-ins and with the automated suite against a real Keycloak; the release gate covers it with the fake provider. Self-contained page: no external requests · <a href="../we-recommend/">Pratt Ventures — Practices &amp; Tools</a>.</p>
   </div>
 </footer>
 
