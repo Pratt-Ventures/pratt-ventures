@@ -1,0 +1,570 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pratt Ventures Framework — At a Glance</title>
+<meta name="description" content="PVF is a production-hardened Python backend foundation that gives any web, mobile, or AI application enterprise auth, security, background jobs, billing, and AI guardrails out of the box—so teams can focus on their product and use agents to ship capabilities in hours or days instead of weeks or months.">
+<style>
+/* Blueprint 2.0 One-Pager: standalone, scannable in ~2 minutes, zero external requests. */
+:root{
+  --paper:#f6f8fb; --surface:#ffffff; --sunk:#ecf1f7;
+  --ink:#0b1626; --ink-2:#3d4f66; --ink-3:#5f7289;
+  --rule:#d5dfec; --rule-strong:#b8c7dc; --grid:rgba(27,79,214,.055);
+  --signal:#c9410c; --signal-hover:#a83307; --signal-ink:#ffffff; --signal-soft:#ffece3;
+  --cobalt:#1b4fd6; --cobalt-soft:#e6eeff;
+  --teal:#0b7a70; --teal-soft:#daf4f0;
+  --amber:#945608; --amber-soft:#fdf1d4;
+  --code-bg:#0b1524; --code-ink:#e5edf7; --code-dim:#93a7be; --code-tab:#132338;
+  --display:"Avenir Next","Avenir","Segoe UI Variable Display","Segoe UI","Helvetica Neue",Helvetica,Arial,sans-serif;
+  --body:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --mono:ui-monospace,"SF Mono","Cascadia Code","JetBrains Mono",Menlo,Consolas,"Liberation Mono",monospace;
+  --radius:14px;
+  --topbar-bg:rgba(255,255,255,.88);
+  --shadow-sm:0 1px 2px rgba(11,22,38,.05),0 4px 14px -8px rgba(11,22,38,.12);
+  --shadow-md:0 18px 40px -20px rgba(11,22,38,.2),0 2px 6px rgba(11,22,38,.05);
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --paper:#08111c; --surface:#0e1a2b; --sunk:#14243a;
+  --ink:#e8eff8; --ink-2:#a5b6cc; --ink-3:#7f93ac;
+  --rule:#21354e; --rule-strong:#324d6e; --grid:rgba(130,170,255,.06);
+  --signal:#ff7e47; --signal-hover:#ff9568; --signal-ink:#1a0a03; --signal-soft:#381e13;
+  --cobalt:#82aaff; --cobalt-soft:#142748;
+  --teal:#49d5c0; --teal-soft:#0f3632;
+  --amber:#f4c24f; --amber-soft:#352a0f;
+  --code-bg:#050c15; --code-ink:#e0e9f5; --code-dim:#899db5; --code-tab:#0d1b2d;
+  --topbar-bg:rgba(14,26,43,.88);
+  --shadow-sm:0 1px 2px rgba(0,0,0,.3),0 6px 16px -8px rgba(0,0,0,.5);
+  --shadow-md:0 20px 44px -18px rgba(0,0,0,.68);
+  color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --paper:#08111c; --surface:#0e1a2b; --sunk:#14243a;
+  --ink:#e8eff8; --ink-2:#a5b6cc; --ink-3:#7f93ac;
+  --rule:#21354e; --rule-strong:#324d6e; --grid:rgba(130,170,255,.06);
+  --signal:#ff7e47; --signal-hover:#ff9568; --signal-ink:#1a0a03; --signal-soft:#381e13;
+  --cobalt:#82aaff; --cobalt-soft:#142748;
+  --teal:#49d5c0; --teal-soft:#0f3632;
+  --amber:#f4c24f; --amber-soft:#352a0f;
+  --code-bg:#050c15; --code-ink:#e0e9f5; --code-dim:#899db5; --code-tab:#0d1b2d;
+  --topbar-bg:rgba(14,26,43,.88);
+  --shadow-sm:0 1px 2px rgba(0,0,0,.3),0 6px 16px -8px rgba(0,0,0,.5);
+  --shadow-md:0 20px 44px -18px rgba(0,0,0,.68);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:15.5px/1.58 var(--body);-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,ul{margin:0}
+h1,h2,h3{font-family:var(--display);letter-spacing:-.025em;line-height:1.1;text-wrap:balance}
+a{color:var(--cobalt);text-underline-offset:3px;text-decoration-thickness:1px}
+:focus-visible{outline:3px solid var(--signal);outline-offset:3px;border-radius:4px}
+code{font-family:var(--mono);font-size:.86em;background:var(--sunk);border:1px solid var(--rule);border-radius:5px;padding:.05em .32em}
+.wrap{max-width:1160px;margin:0 auto;padding-inline:clamp(16px,3.2vw,32px)}
+
+/* Topbar */
+.topbar{position:sticky;top:0;z-index:20;background:var(--topbar-bg);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--rule)}
+.topbar .wrap{display:flex;align-items:center;gap:12px;min-height:58px}
+.mark{font:800 1.2rem/1 var(--mono);letter-spacing:-.04em;color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:8px;flex:none}
+.mark i{display:inline-block;width:10px;height:10px;border-radius:2.5px;background:var(--signal);box-shadow:0 0 0 3px var(--signal-soft)}
+.subtitle{font:600 .78rem/1 var(--mono);color:var(--ink-3);flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top-actions{display:flex;align-items:center;gap:8px;flex:none}
+.doc-switch{display:inline-flex;align-items:center;gap:2px;padding:3px;border:1px solid var(--rule);border-radius:10px;background:var(--sunk);flex:none}
+.doc-switch a{font:600 .78rem/1 var(--body);color:var(--ink-2);text-decoration:none;padding:7px 10px;border-radius:7px;white-space:nowrap;transition:background .15s,color .15s}
+.doc-switch a:hover{color:var(--ink);background:var(--surface);text-decoration:none}
+.doc-switch a[aria-current="page"]{background:var(--signal);color:var(--signal-ink);font-weight:650;box-shadow:0 1px 3px rgba(0,0,0,.16)}
+.theme-menu{position:relative;flex:none}
+.theme-trigger{display:inline-flex;align-items:center;gap:5px;height:34px;padding:0 9px;color:var(--ink-2);background:var(--surface);border:1px solid var(--rule);border-radius:9px;cursor:pointer;transition:border-color .15s,color .15s,background .15s}
+.theme-trigger:hover,.theme-trigger[aria-expanded="true"]{border-color:var(--rule-strong);color:var(--ink);background:var(--sunk)}
+.theme-trigger svg{display:block;flex:none}
+.theme-trigger .chev{opacity:.7;transition:transform .15s}
+.theme-trigger[aria-expanded="true"] .chev{transform:rotate(180deg)}
+.theme-popover{position:absolute;right:0;top:calc(100% + 6px);min-width:152px;padding:5px;border:1px solid var(--rule);border-radius:11px;background:var(--surface);box-shadow:var(--shadow-md);display:grid;gap:2px;z-index:50}
+.theme-popover[hidden]{display:none}
+.theme-opt{display:flex;align-items:center;gap:9px;width:100%;padding:8px 10px;border:0;border-radius:7px;background:transparent;color:var(--ink-2);font:600 .82rem/1 var(--body);text-align:left;cursor:pointer;transition:background .12s,color .12s}
+.theme-opt:hover{background:var(--sunk);color:var(--ink)}
+.theme-opt[aria-checked="true"]{background:var(--signal-soft);color:var(--signal)}
+.theme-opt .chk{margin-left:auto;font:700 .76rem/1 var(--mono);opacity:0}
+.theme-opt[aria-checked="true"] .chk{opacity:1}
+@media (max-width:560px){.doc-switch a{padding:6px 7px;font-size:.73rem}}
+@media (max-width:740px){.subtitle{display:none}}
+
+/* Hero */
+.hero{padding-block:48px 40px;background-color:var(--paper);background-image:radial-gradient(ellipse 75% 60% at 90% 0%,rgba(201,65,12,.11),transparent 60%),radial-gradient(ellipse 55% 50% at 8% 12%,rgba(27,79,214,.08),transparent 58%),linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:100% 100%,100% 100%,28px 28px,28px 28px;border-bottom:1px solid var(--rule)}
+.eyebrow{font:700 .74rem/1.2 var(--mono);text-transform:uppercase;letter-spacing:.14em;color:var(--signal)}
+.hero h1{font-size:clamp(2.3rem,5.2vw,4rem);font-weight:840;letter-spacing:-.042em;line-height:1.02;max-width:18ch;margin-top:12px}
+.hero h1 em{font-style:normal;color:var(--signal)}
+.hero-lead{font-size:clamp(1.04rem,1.45vw,1.16rem);color:var(--ink-2);max-width:64ch;margin-top:16px;line-height:1.58}
+.hero-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:8px;font:650 .92rem/1 var(--body);padding:12px 18px;border-radius:9px;text-decoration:none;border:1px solid transparent;transition:transform .15s,background .15s,border-color .15s}
+.btn.primary{background:var(--signal);color:var(--signal-ink);box-shadow:0 8px 20px -10px var(--signal)}
+.btn.primary:hover{background:var(--signal-hover);transform:translateY(-1px)}
+.btn.secondary{background:var(--surface);border-color:var(--rule);color:var(--ink);box-shadow:var(--shadow-sm)}
+.btn.secondary:hover{border-color:var(--rule-strong);transform:translateY(-1px)}
+.stack-tag{font:600 .76rem/1.4 var(--mono);color:var(--ink-3);margin-left:4px}
+
+/* KPI Strip */
+.kpis{margin-top:30px;display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(175px,1fr))}
+.kpi{background:var(--surface);border:1px solid var(--rule);border-radius:12px;padding:15px 17px;box-shadow:var(--shadow-sm);display:grid;gap:4px}
+.kpi.zero{border-top:3px solid var(--teal)}
+.kpi.accent{border-top:3px solid var(--signal)}
+.kpi b{font:820 1.58rem/1.05 var(--display);letter-spacing:-.03em;color:var(--ink);font-variant-numeric:tabular-nums}
+.kpi.zero b{color:var(--teal)}
+.kpi span{font:500 .76rem/1.38 var(--mono);color:var(--ink-2)}
+
+/* Sections */
+.section{padding-block:42px}
+.section + .section{border-top:1px solid var(--rule)}
+.section.alt{background:var(--surface)}
+.sec-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 20px;margin-bottom:22px}
+.sec-head h2{font-size:clamp(1.4rem,2.5vw,1.9rem);font-weight:780}
+.sec-head p{color:var(--ink-2);font-size:.94rem;max-width:56ch}
+
+/* Benefits 2x2 */
+.benefits{display:grid;gap:14px}
+@media (min-width:760px){.benefits{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.bcard{background:var(--surface);border:1px solid var(--rule);border-radius:var(--radius);padding:20px 20px 18px;display:grid;gap:8px;align-content:start;box-shadow:var(--shadow-sm)}
+.section.alt .bcard{background:var(--paper)}
+.bcard .tag{font:700 .68rem/1 var(--mono);text-transform:uppercase;letter-spacing:.12em;color:var(--signal)}
+.bcard.agent .tag{color:var(--cobalt)}
+.bcard.sec .tag{color:var(--teal)}
+.bcard h3{font-size:1.12rem;font-weight:740}
+.bcard p{font-size:.92rem;color:var(--ink-2)}
+.bcard .meta{font:600 .73rem/1.4 var(--mono);color:var(--ink-3);padding-top:8px;border-top:1px solid var(--rule)}
+
+/* Ownership Strip */
+.split-strip{margin-top:18px;display:grid;gap:14px}
+@media (min-width:760px){.split-strip{grid-template-columns:1.35fr 1fr}}
+.split-box{background:var(--surface);border:1px solid var(--rule);border-radius:12px;padding:16px 18px;display:grid;gap:9px;box-shadow:var(--shadow-sm)}
+.split-box.yours{border-style:dashed;border-color:var(--signal)}
+.split-box .mini{font:700 .69rem/1 var(--mono);text-transform:uppercase;letter-spacing:.12em;color:var(--ink-3)}
+.split-box.yours .mini{color:var(--signal)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font:550 .78rem/1.2 var(--mono);background:var(--sunk);border:1px solid var(--rule);color:var(--ink-2);padding:4px 8px;border-radius:6px}
+.split-box.yours .chip{background:var(--signal-soft);border-color:transparent;color:var(--ink)}
+
+/* Comparison Matrix */
+.cmp-wrap{overflow-x:auto;border:1px solid var(--rule);border-radius:14px;background:var(--paper);box-shadow:var(--shadow-sm)}
+.cmp{width:100%;border-collapse:collapse;font-size:.81rem;min-width:880px}
+.cmp th,.cmp td{padding:10px 11px;text-align:left;vertical-align:top;border-bottom:1px solid var(--rule);line-height:1.4}
+.cmp tr:last-child td,.cmp tr:last-child th{border-bottom:0}
+.cmp thead th{font:700 .7rem/1.25 var(--mono);text-transform:uppercase;letter-spacing:.07em;color:var(--ink-3);background:var(--sunk)}
+.cmp thead th.pvf-col{background:var(--signal-soft);color:var(--signal)}
+.cmp tbody th{font:700 .8rem/1.3 var(--display);color:var(--ink);width:13%}
+.cmp td{color:var(--ink-2);width:14.5%}
+.cmp td.pvf-col{background:rgba(201,65,12,.045);color:var(--ink);font-weight:560}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .cmp td.pvf-col{background:rgba(255,126,71,.07)}}
+:root[data-theme="dark"] .cmp td.pvf-col{background:rgba(255,126,71,.07)}
+
+/* Feature Pillars 3x2 */
+.pillars{display:grid;gap:14px}
+@media (min-width:680px){.pillars{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:980px){.pillars{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.pillar{background:var(--surface);border:1px solid var(--rule);border-radius:12px;padding:17px 17px 15px;display:grid;gap:8px;align-content:start;box-shadow:var(--shadow-sm)}
+.section.alt .pillar{background:var(--paper)}
+.pillar h3{font-size:1rem;font-weight:730;display:flex;align-items:center;gap:8px}
+.pillar h3::before{content:"";width:8px;height:8px;border-radius:2px;background:var(--signal);flex:none}
+.pillar ul{list-style:none;padding:0;display:grid;gap:5px;font-size:.86rem;color:var(--ink-2)}
+.pillar li{position:relative;padding-left:14px}
+.pillar li::before{content:"·";position:absolute;left:2px;top:0;font-weight:900;color:var(--signal)}
+
+/* Dark Proof Panel */
+.proof-panel{background:var(--code-bg);color:var(--code-ink);border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:24px clamp(18px,3vw,30px);box-shadow:var(--shadow-md);display:grid;gap:18px}
+.proof-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:10px 24px;padding-bottom:16px;border-bottom:1px solid var(--code-tab)}
+.proof-top h2{font-size:clamp(1.3rem,2.3vw,1.7rem);color:var(--code-ink)}
+.proof-badge{font:700 .71rem/1 var(--mono);text-transform:uppercase;letter-spacing:.1em;padding:6px 11px;border-radius:999px;background:rgba(73,213,192,.16);color:#6ef0db;border:1px solid rgba(73,213,192,.35)}
+.proof-grid{display:grid;gap:16px}
+@media (min-width:720px){.proof-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:1000px){.proof-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.proof-item{display:grid;gap:5px;align-content:start}
+.proof-item strong{font:700 .93rem/1.25 var(--display);color:var(--code-ink)}
+.proof-item p{font-size:.83rem;color:var(--code-dim);line-height:1.48}
+
+/* Cover Handoff Cards */
+.handoff{display:grid;gap:14px}
+@media (min-width:760px){.handoff{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.doc-card{display:grid;gap:8px;align-content:start;background:var(--surface);border:1px solid var(--rule);border-radius:14px;padding:22px;text-decoration:none;color:inherit;box-shadow:var(--shadow-sm);transition:border-color .15s,transform .15s,box-shadow .15s}
+.section.alt .doc-card{background:var(--paper)}
+.doc-card:hover{border-color:var(--signal);transform:translateY(-2px);box-shadow:var(--shadow-md);text-decoration:none}
+.doc-card .kind{display:flex;justify-content:space-between;align-items:center;font:700 .7rem/1 var(--mono);text-transform:uppercase;letter-spacing:.11em;color:var(--signal)}
+.doc-card .time{color:var(--ink-3)}
+.doc-card h3{font-size:1.25rem;font-weight:780;color:var(--ink)}
+.doc-card p{font-size:.9rem;color:var(--ink-2)}
+.doc-card .cta-line{font:700 .86rem/1 var(--body);color:var(--cobalt);margin-top:4px}
+
+footer{border-top:1px solid var(--rule);background:var(--surface);padding-block:22px 30px;font-size:.8rem;color:var(--ink-3)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 20px}
+.print-only{display:none}
+
+@media print{
+  @page{margin:0.4in}
+  .topbar,.hero-cta{display:none!important}
+  body{background:#fff;color:#0b1626;font-size:9.5pt;line-height:1.4}
+  .hero{padding-block:12px 14px;background:#fff!important;border-bottom:1.5pt solid #0b1626}
+  .hero h1{font-size:21pt;max-width:none}
+  .kpis{margin-top:12px;grid-template-columns:repeat(5,1fr);gap:8px}
+  .section{padding-block:12px}
+  .benefits,.handoff{grid-template-columns:repeat(2,1fr);gap:9px}
+  .pillars{grid-template-columns:repeat(3,1fr);gap:9px}
+  .bcard,.pillar,.doc-card,.split-box,.cmp-wrap{box-shadow:none;break-inside:avoid}
+  .proof-panel{padding:14px 16px;background:#0b1524!important;color:#fff!important;-webkit-print-color-adjust:exact;print-color-adjust:exact;break-inside:avoid}
+  .proof-grid{grid-template-columns:repeat(4,1fr);gap:10px}
+  .print-only{display:inline}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="mark" href="#top" aria-label="PVF One-Pager"><i aria-hidden="true"></i>PVF</a>
+    <span class="subtitle">Pratt Ventures Framework · Current Release (as of 1.45.2)</span>
+    <div class="top-actions">
+      <nav class="doc-switch" aria-label="PVF documentation suite">
+        <a href="pvf_one_pager.html" aria-current="page">One-Pager</a>
+        <a href="pvf_overview_walkthrough.html">Walkthrough</a>
+        <a href="pvf_developer_guide.html">Developer Guide</a>
+      </nav>
+      <div class="theme-menu" id="theme-menu">
+        <button class="theme-trigger" id="theme-btn" type="button" aria-haspopup="menu" aria-expanded="false" aria-label="Color theme: Light" title="Color theme">
+          <span id="theme-icon" aria-hidden="true"></span>
+          <svg class="chev" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4.5l3 3 3-3"/></svg>
+        </button>
+        <div class="theme-popover" id="theme-popover" role="menu" aria-label="Color theme" hidden>
+          <button class="theme-opt" type="button" role="menuitemradio" data-theme-opt="light" aria-checked="true">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/></svg>
+            <span>Light</span><span class="chk" aria-hidden="true">✓</span>
+          </button>
+          <button class="theme-opt" type="button" role="menuitemradio" data-theme-opt="dark" aria-checked="false">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            <span>Dark</span><span class="chk" aria-hidden="true">✓</span>
+          </button>
+          <button class="theme-opt" type="button" role="menuitemradio" data-theme-opt="auto" aria-checked="false">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor" stroke="none"/></svg>
+            <span>System</span><span class="chk" aria-hidden="true">✓</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Pratt Ventures Framework · Capabilities as of 1.45.2 · Continuously Upgraded</p>
+    <h1>Ship your product, not another <em>auth &amp; ops</em> platform.</h1>
+    <p class="hero-lead">PVF is a production-hardened Python backend foundation that gives any web, mobile, or AI application enterprise auth, security, background jobs, billing, and AI guardrails out of the box—so teams can focus on their product and use agents to ship capabilities in hours or days instead of weeks or months. Built on FastAPI and PostgreSQL, it serves hardened JSON REST APIs plus optional static/SPA hosting for any compatible client.</p>
+    <div class="hero-cta">
+      <a class="btn primary" href="pvf_overview_walkthrough.html">Visual Walkthrough →</a>
+      <a class="btn secondary" href="pvf_developer_guide.html">Developer Guide</a>
+      <span class="stack-tag">REST / OpenAPI 3 · FastAPI · SQLAlchemy 2.0 / SQLModel · PostgreSQL</span>
+    </div>
+
+    <div class="kpis" aria-label="PVF key metrics as of 1.45.2">
+      <div class="kpi zero"><b>0 CVEs</b><span>~50 pinned Python deps · 0-dep npm client</span></div>
+      <div class="kpi"><b>5,065 × 2</b><span>Source &amp; wheel tests (PG 16–18) + 65 browser flows</span></div>
+      <div class="kpi accent"><b>33.5k → 34</b><span>Plumbing lines behind 34 bindings &amp; 300-line skill</span></div>
+      <div class="kpi"><b>1 Database</b><span>Your tables + 66 documented, extensible, queryable PVF tables</span></div>
+      <div class="kpi"><b>0 Brokers</b><span>PostgreSQL runs sessions, queues &amp; limits</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Why teams build on PVF</h2>
+      <p>Skip months of repetitive, high-risk plumbing and keep your repository tiny, secure, and effortless for both engineers and AI coding agents.</p>
+    </div>
+    <div class="benefits">
+      <article class="bcard sec">
+        <span class="tag">01 · Security &amp; Isolation</span>
+        <h3>Enforced before your handler runs</h3>
+        <p>Every endpoint joins one of eight boot-verified REST families with tenant isolation, CSRF/Origin checks, replay-proof signatures, argon2id auth, encrypted secrets, and an append-only audit log.</p>
+        <span class="meta">Independent security &amp; architecture scans · 0 open vulnerabilities</span>
+      </article>
+      <article class="bcard">
+        <span class="tag">02 · Single-DB Simplicity</span>
+        <h3>One PostgreSQL database, zero brokers</h3>
+        <p>PVF places 66 documented, easily extensible, directly queryable tables beside yours on one SQLAlchemy / SQLModel pool. Commit product rows, queued jobs, grants, and audit entries in one transaction — no Redis, Celery, or auth SaaS.</p>
+        <span class="meta">1 command (2 processes) → one or more web &amp; background servers for max throughput · 156-line shell</span>
+      </article>
+      <article class="bcard agent">
+        <span class="tag">03 · Built for Coding &amp; Runtime Agents</span>
+        <h3>Mock-up &amp; spec to a live first version in hours</h3>
+        <p>Coding agents read a 300-line skill and 34 narrow bindings instead of 33,500+ lines of plumbing. Start from a self-contained HTML mock-up and spec to get a working first version live in hours.</p>
+        <span class="meta">CI-checked agent skill · Safe user action approval · Read-only machine plane</span>
+      </article>
+      <article class="bcard">
+        <span class="tag">04 · Clean Upgrades, Zero Fork Drift</span>
+        <h3>Continuously improved via wheel releases</h3>
+        <p>PVF ships as checksum-verified Python wheels with hash-frozen migration steps. New capabilities and security hardening arrive across every product with low-friction upgrades — never a forked template.</p>
+        <span class="meta">pratt-pvf · pratt-pvf-payody · @pratt-ventures/pvf-client</span>
+      </article>
+    </div>
+
+    <div class="split-strip">
+      <div class="split-box">
+        <span class="mini">Provided by pratt-pvf (continuously upgraded)</span>
+        <div class="chips">
+          <span class="chip">Workspaces &amp; Households</span><span class="chip">OIDC SSO</span><span class="chip">Google / Apple / 2FA</span><span class="chip">8 REST Families</span><span class="chip">Object Grants &amp; Shares</span><span class="chip">Scheduled &amp; Background Jobs</span><span class="chip">Email Outbox &amp; Templates</span><span class="chip">Append-Only Audit</span><span class="chip">AI Help Assistant</span><span class="chip">Payody Billing</span>
+        </div>
+      </div>
+      <div class="split-box yours">
+        <span class="mini">What your repository owns</span>
+        <div class="chips">
+          <span class="chip">pvf_app_startup.yaml</span><span class="chip">app_shell.py</span><span class="chip">Your tables</span><span class="chip">1 Alembic chain</span><span class="chip">Any SPA / CDN / Mobile / CLI client</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section alt">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>How PVF compares</h2>
+      <p>How an installable, security-first FastAPI backend stacks up against the five common alternatives.</p>
+    </div>
+    <div class="cmp-wrap">
+      <table class="cmp">
+        <thead>
+          <tr>
+            <th>Dimension</th>
+            <th class="pvf-col">PVF (pratt-pvf)</th>
+            <th>DIY FastAPI + SaaS Glue</th>
+            <th>Forked SaaS Boilerplate</th>
+            <th>Managed BaaS (Supabase / Firebase)</th>
+            <th>Django / Rails</th>
+            <th>Laravel (PHP)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th>Repo &amp; Agent Context</th>
+            <td class="pvf-col">~156-line shell; 33.5k lines stay in wheel behind 34 bindings + 300-line skill.</td>
+            <td>Months of custom glue spread across your repo and agent context.</td>
+            <td>20–40k lines copied into your git tree on day one.</td>
+            <td>Thin client, but logic splits across RLS, Edge Functions &amp; RPCs.</td>
+            <td>Large app conventions; still wire 15+ third-party packages.</td>
+            <td>Starter kits (Jetstream/Breeze) scaffold auth code into your repo; magic facades widen context.</td>
+          </tr>
+          <tr>
+            <th>Data &amp; Infra</th>
+            <td class="pvf-col">1 PostgreSQL DB &amp; transaction across 66 documented, extensible PVF tables + yours; 0 brokers.</td>
+            <td>Split state across Auth SaaS, Redis, Stripe &amp; Postgres (dual-write risk).</td>
+            <td>Usually requires external auth plus separate broker infrastructure.</td>
+            <td>Tied to vendor auth/RLS model; awkward for complex Python pipelines.</td>
+            <td>Needs separate broker + auth/SSO plugins to match multi-tenant scope.</td>
+            <td>Strong Eloquent ORM (PHP), but production queues &amp; tenancy typically add Redis + packages.</td>
+          </tr>
+          <tr>
+            <th>Background &amp; Scheduled Jobs</th>
+            <td class="pvf-col">Transactional PG queues: on-demand, delayed, durable recurring &amp; interval polls; 0 brokers; multi-server.</td>
+            <td>Wire Redis/RabbitMQ + Celery/RQ + cron outside DB transactions.</td>
+            <td>Typically bolts on Celery/BullMQ + Redis or external cron services.</td>
+            <td>Edge Functions + pg_cron/Cloud Tasks; awkward for long Python jobs.</td>
+            <td>Bolts on Celery/Sidekiq + Redis + Beat/cron outside DB transactions.</td>
+            <td>Built-in Queue/Scheduler, but production usually adds Redis + Horizon + Supervisor + cron.</td>
+          </tr>
+          <tr>
+            <th>Security &amp; Isolation</th>
+            <td class="pvf-col">8 boot-verified route families, strict tenant isolation, 0 known CVEs.</td>
+            <td>Per-route discipline is manual; easy to miss CSRF or scope checks.</td>
+            <td>Security quality varies; every patch is manual repo surgery.</td>
+            <td>Strong defaults, weaker custom REST route enforcement.</td>
+            <td>Solid core; multi-tenant SSO, grants &amp; audit are assembled piecemeal.</td>
+            <td>Good middleware/policies, enforced by convention (missed route guards fail silently).</td>
+          </tr>
+          <tr>
+            <th>Enterprise &amp; AI</th>
+            <td class="pvf-col">Workspace OIDC, households, object grants, safe-action AI help + agent plane.</td>
+            <td>Integrate 4–6 vendors and reconcile separate permission models.</td>
+            <td>Typically basic auth and Stripe checkout only.</td>
+            <td>No native per-workspace OIDC + households + approved AI actions.</td>
+            <td>Assembled via community gems/packages with uneven maintenance.</td>
+            <td>First-party Cashier/Socialite; B2B OIDC SSO, households, audit &amp; AI actions need third-party/SaaS.</td>
+          </tr>
+          <tr>
+            <th>Upgrades &amp; Cost</th>
+            <td class="pvf-col">Low-friction wheel upgrades; 0 per-MAU auth tax.</td>
+            <td>Escalating per-MAU SaaS fees + ongoing vendor maintenance.</td>
+            <td>Fork drift — upstream fixes rarely merge cleanly.</td>
+            <td>Usage/tier lock-in; self-hosting enterprise features is heavy.</td>
+            <td>Major framework &amp; plugin upgrades require coordinated migrations.</td>
+            <td>Scaffolded starter code + Spatie/tenancy packages need coordinated upgrades (e.g. Shift).</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Core capabilities <span style="font-weight:500;color:var(--ink-3);font-size:.7em">(as of 1.45.2)</span></h2>
+      <p>Built into the wheel, switched on declaratively, and expanded continuously across releases.</p>
+    </div>
+    <div class="pillars">
+      <article class="pillar">
+        <h3>B2B Workspaces &amp; SSO</h3>
+        <ul>
+          <li>Per-workspace OIDC (Google, Entra ID, Okta, Keycloak)</li>
+          <li>DNS domain proof, JIT provisioning &amp; group-to-admin</li>
+          <li>Required SSO, break-glass admin &amp; global sign-out</li>
+        </ul>
+      </article>
+      <article class="pillar">
+        <h3>Consumer &amp; Households</h3>
+        <ul>
+          <li>Personal Google, Apple &amp; passwordless email codes</li>
+          <li>Family plans with seat caps &amp; clean split-out</li>
+          <li>Day-one admin &amp; invite links before email is configured</li>
+        </ul>
+      </article>
+      <article class="pillar">
+        <h3>REST, Static/SPA &amp; Sharing</h3>
+        <ul>
+          <li>8 boot-verified REST families; dev-only split Swagger</li>
+          <li>Built-in SPA/static hosting or headless API for any client</li>
+          <li>Object roles, cross-workspace invites &amp; 12 share modes</li>
+        </ul>
+      </article>
+      <article class="pillar">
+        <h3>Background &amp; Scheduled Jobs, Email &amp; Audit</h3>
+        <ul>
+          <li>On-demand, delayed, durable recurring &amp; interval jobs on PG <code>SKIP LOCKED</code> queues (retries, orphan recovery, split servers)</li>
+          <li>17 templates to update, extend, or add (SMTP or SendGrid)</li>
+          <li>Append-only audit log (CSV/JSONL) &amp; event log</li>
+        </ul>
+      </article>
+      <article class="pillar">
+        <h3>AI Help Assistant &amp; Agents</h3>
+        <ul>
+          <li>Markdown-grounded assistant with native read &amp; action tools</li>
+          <li>Safe actions: preview → Confirm → drift check → atomic apply</li>
+          <li>Read-only <code>machine:</code> plane for MCP/CLI + BYOK LLM ledger</li>
+        </ul>
+      </article>
+      <article class="pillar">
+        <h3>Billing &amp; Developer Velocity</h3>
+        <ul>
+          <li><code>pratt-pvf-payody</code> Stripe plans, pricing cards &amp; capability gates</li>
+          <li>Optional zero-dep TypeScript client &amp; 19 Vue/Vuetify forms</li>
+          <li>Dev-only masked <code>/settings</code> viewer, exact money &amp; encryption</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section alt">
+  <div class="wrap">
+    <div class="proof-panel">
+      <div class="proof-top">
+        <h2>Verified security, architecture &amp; supply chain</h2>
+        <span class="proof-badge">0 Vulnerability Findings · Pinned Deps</span>
+      </div>
+      <div class="proof-grid">
+        <div class="proof-item">
+          <strong>Modest, audited deps</strong>
+          <p>~50 pinned common Python packages and a zero-dependency npm client — clean <code>pip-audit</code> and <code>npm audit</code> scans.</p>
+        </div>
+        <div class="proof-item">
+          <strong>Repeated security scans</strong>
+          <p>Multiple independent security &amp; architecture reviews; every confirmed finding fixed with regression tests.</p>
+        </div>
+        <div class="proof-item">
+          <strong>Multi-version gate</strong>
+          <p>As of 1.45.2: 5,065×2 PG 18 tests, PG 16/17 compat, 112 tooling tests, 7 skill checks &amp; 65 Chromium flows.</p>
+        </div>
+        <div class="proof-item">
+          <strong>Live IdPs &amp; frozen contracts</strong>
+          <p>Tested against live Google, Entra ID, Okta &amp; Keycloak; migrations and signatures SHA-256 hash-frozen in CI.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Explore further</h2>
+      <p>Continue into the 10-minute visual tour or jump straight into the filterable engineering manual.</p>
+    </div>
+    <div class="handoff">
+      <a class="doc-card" href="pvf_overview_walkthrough.html">
+        <div class="kind"><span>Visual Walkthrough</span><span class="time">~10 min · Interactive</span></div>
+        <h3>PVF Overview &amp; Walkthrough</h3>
+        <p>Tour the illustrative FastAPI route, filter all 22 built-in services, try live 2FA, watcher, and connection simulators, and inspect real Swagger views.</p>
+        <span class="cta-line">Open Walkthrough →</span>
+      </a>
+      <a class="doc-card" href="pvf_developer_guide.html">
+        <div class="kind"><span>Engineering Reference</span><span class="time">25 Chapters · TL;DR + Deep Dive</span></div>
+        <h3>PVF Developer Guide</h3>
+        <p>Skimmable TL;DR summaries opening every chapter, backed by complete bindings, 66 tables, security checklists, hooks, CLI, testing, and upgrade workflows.</p>
+        <span class="cta-line">Open Developer Guide →</span>
+      </a>
+    </div>
+    <p style="margin-top:16px;padding:12px 15px;border:1px solid var(--rule);border-left:3px solid var(--cobalt);border-radius:10px;background:var(--surface);font-size:.86rem;color:var(--ink-2)"><strong style="color:var(--ink)">Licensing &amp; Enterprise Support:</strong> PVF is available under a license with enterprise support; portions may also be made available under an open-source license in the near future.</p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span><strong>Pratt Ventures Framework</strong> · Capabilities &amp; metrics as of 1.45.2 (Payody 1.45.2 · client 0.18.0) · continuously improved via low-friction wheel upgrades</span>
+    <span>Self-contained · zero external requests <span class="print-only">· docs/pvf_one_pager.html</span></span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var root=document.documentElement;
+  var themeBtn=document.getElementById('theme-btn');
+  var themePop=document.getElementById('theme-popover');
+  var themeIcon=document.getElementById('theme-icon');
+  var themeOpts=document.querySelectorAll('[data-theme-opt]');
+  var icons={
+    auto:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor" stroke="none"/></svg>',
+    light:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/></svg>',
+    dark:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>'
+  };
+  var labels={auto:'System (Auto)',light:'Light',dark:'Dark'};
+  function applyTheme(t){
+    if(t!=='light'&&t!=='dark'&&t!=='auto')t='light';
+    if(t==='auto'){root.removeAttribute('data-theme');}else{root.setAttribute('data-theme',t);}
+    if(themeIcon)themeIcon.innerHTML=icons[t];
+    if(themeBtn){themeBtn.setAttribute('aria-label','Color theme: '+labels[t]);themeBtn.setAttribute('title','Theme: '+labels[t]);}
+    themeOpts.forEach(function(o){o.setAttribute('aria-checked',o.getAttribute('data-theme-opt')===t?'true':'false');});
+  }
+  function closeMenu(){if(themePop&&!themePop.hidden){themePop.hidden=true;if(themeBtn)themeBtn.setAttribute('aria-expanded','false');}}
+  var saved='light';
+  try{saved=localStorage.getItem('pvf-theme')||'light';}catch(e){}
+  applyTheme(saved);
+  if(themeBtn&&themePop){
+    themeBtn.addEventListener('click',function(e){
+      e.stopPropagation();
+      var open=themePop.hidden;
+      themePop.hidden=!open;
+      themeBtn.setAttribute('aria-expanded',open?'true':'false');
+    });
+    themeOpts.forEach(function(o){
+      o.addEventListener('click',function(){
+        var val=o.getAttribute('data-theme-opt');
+        applyTheme(val);
+        try{localStorage.setItem('pvf-theme',val);}catch(e){}
+        closeMenu();
+      });
+    });
+    document.addEventListener('click',function(e){if(!e.target.closest||!e.target.closest('#theme-menu'))closeMenu();});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape')closeMenu();});
+  }
+})();
+</script>
+</body>
+</html>
